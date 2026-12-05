@@ -53,4 +53,5 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.glide)
     implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:12.1.0")
 }

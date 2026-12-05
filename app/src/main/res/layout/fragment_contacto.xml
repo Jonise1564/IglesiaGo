@@ -60,7 +60,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:hint="Nombre del remitente"
+                android:hint="Nombre"
                 app:boxStrokeColor="?attr/colorOnSurface"
                 app:hintTextColor="?attr/colorOnSurface"
                 app:layout_constraintEnd_toEndOf="parent"

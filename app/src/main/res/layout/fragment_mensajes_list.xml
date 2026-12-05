@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5"
-    tools:context=".ui.Mensaje.mensajesFragment">
+    tools:context=".ui.Mensaje.MensajesFragment">
 
     <TextView
         android:id="@+id/tvTituloMensajes"

@@ -1,10 +1,78 @@
+//package com.example.iglesiago.request;
+//
+//import com.example.iglesiago.model.Consulta;
+//import com.example.iglesiago.model.MensajeConsulta;
+//import com.example.iglesiago.model.Ensenanza;
+//import com.example.iglesiago.model.LoginResponse;
+//import com.example.iglesiago.model.Noticia;
+//import com.example.iglesiago.model.Usuario;
+//
+//import java.util.List;
+//import okhttp3.ResponseBody;
+//import retrofit2.Call;
+//import retrofit2.http.*;
+//
+//public interface IglesiaGoService {
+//
+//    // --- AUTENTICACIÓN ---
+//    @POST("Auth/Login")
+//    Call<LoginResponse> login(@Body LoginRequest loginRequest);
+//
+//    @GET("api/Usuarios/perfil")
+//    Call<Usuario> obtenerPerfil(@Header("Authorization") String token);
+//
+//    // --- NOTICIAS Y ENSEÑANZAS ---
+//    @GET("api/NoticiasApi")
+//    Call<List<Noticia>> obtenerNoticias();
+//
+//    @GET("api/EnsenanzasApi")
+//    Call<List<Ensenanza>> obtenerEnsenanzas();
+//
+//    // --- GESTIÓN DE CONSULTAS ---
+//
+//    // A. Enviar una consulta nueva (Desde ContactoFragment)
+//    @POST("api/ConsultasApi")
+//    //Call<ResponseBody> enviarConsulta(@Header("Authorization") String token, @Body Consulta consulta);
+//   // Call<ResponseBody> enviarConsulta(@Header("Authorization")  @Body Consulta consulta);
+//    Call<ResponseBody> enviarConsulta(@Body Consulta consulta);
+//
+//    // B. Obtener todas las consultas (Lista principal para Admin)
+//    @GET("api/ConsultasApi")
+//    Call<List<Consulta>> getConsultas(@Header("Authorization") String token);
+//
+//    // C. Obtener una consulta específica con su hilo
+//    @GET("api/ConsultasApi/{id}")
+//    Call<Consulta> getConsultaDetalle(@Header("Authorization") String token, @Path("id") int id);
+//
+//    // D. Enviar una respuesta nueva al hilo
+//    @POST("api/ConsultasApi/Responder")
+//    Call<ResponseBody> responderConsulta(@Header("Authorization") String token, @Body MensajeConsulta nuevoMensaje);
+//
+//    // E. Eliminar una consulta
+//    @DELETE("api/ConsultasApi/{id}")
+//    Call<Void> deleteConsulta(@Header("Authorization") String token, @Path("id") int id);
+//
+//    // --- GESTIÓN DE PERFIL ---
+//    @PUT("api/Usuarios/actualizar")
+//    Call<Usuario> actualizarPerfil(@Header("Authorization") String token, @Body Usuario usuario);
+//}
+
+
+
+
+
+
+
 package com.example.iglesiago.request;
 
-import com.example.iglesiago.model.Contacto;
+import com.example.iglesiago.model.CambiarPasswordPerfilDto;
+import com.example.iglesiago.model.Consulta;
 import com.example.iglesiago.model.Ensenanza;
 import com.example.iglesiago.model.LoginResponse;
+import com.example.iglesiago.model.MensajeConsulta;
 import com.example.iglesiago.model.Noticia;
 import com.example.iglesiago.model.Usuario;
+import com.example.iglesiago.ui.Perfil.PerfilUsuario;
 
 import java.util.List;
 
@@ -12,8 +80,6 @@ import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
-import retrofit2.http.Field;
-import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
@@ -23,46 +89,63 @@ import retrofit2.http.Path;
 public interface IglesiaGoService {
 
     // --- AUTENTICACIÓN ---
-    // CAMBIO CLAVE: De Call<String> a Call<LoginResponse>
     @POST("Auth/Login")
     Call<LoginResponse> login(@Body LoginRequest loginRequest);
 
-    @GET("api/Usuarios/perfil")
-    Call<Usuario> obtenerPerfil(@Header("Authorization") String token);
-
-
-    // --- NOTICIAS (Acceso Público) ---
+    // --- NOTICIAS Y ENSEÑANZAS ---
     @GET("api/NoticiasApi")
     Call<List<Noticia>> obtenerNoticias();
 
-
-    // --- ENSEÑANZAS (Acceso Público) ---
     @GET("api/EnsenanzasApi")
     Call<List<Ensenanza>> obtenerEnsenanzas();
 
+    // --- GESTIÓN DE CONSULTAS ---
 
+    // A. Enviar una consulta nueva (Desde ContactoFragment)
+    @POST("api/ConsultasApi")
+    Call<ResponseBody> enviarConsulta(@Body Consulta consulta);
 
-    // --- GESTIÓN DE USUARIO (Acceso Privado) ---
-    @PUT("api/Usuarios/actualizar")
-    Call<Usuario> actualizarPerfil(@Header("Authorization") String token, @Body Usuario usuario);
+    // B. Obtener todas las consultas (Lista principal para Admin)
+    @GET("api/ConsultasApi")
+    Call<List<Consulta>> getConsultas(@Header("Authorization") String token);
 
-    @FormUrlEncoded
-    @PUT("api/Usuarios/cambiarClave")
-    Call<Void> cambiarClave(
-            @Header("Authorization") String token,
-            @Field("currentPassword") String currentPassword,
-            @Field("newPassword") String newPassword
-    );
+    // C. Obtener una consulta específica con su hilo
+    @GET("api/ConsultasApi/{id}")
+    Call<Consulta> getConsultaDetalle(@Header("Authorization") String token, @Path("id") int id);
 
-    @POST("api/Contactos/enviar")
-    Call<ResponseBody> enviarContacto(@Body Contacto contacto);
+    // D. Enviar una respuesta nueva al hilo
+    @POST("api/ConsultasApi/Responder")
+    Call<ResponseBody> responderConsulta(@Header("Authorization") String token, @Body MensajeConsulta nuevoMensaje);
 
-    @GET("api/ContactoApi")
-    Call<List<Contacto>> getConsultas(@Header("Authorization") String token);
-
-    @DELETE("api/ContactoApi/{id}")
+    // E. Eliminar una consulta
+    @DELETE("api/ConsultasApi/{id}")
     Call<Void> deleteConsulta(@Header("Authorization") String token, @Path("id") int id);
 
+    // --- GESTIÓN DE PERFIL ---
+        @GET("api/Usuarios/perfil")
+        Call<Usuario> obtenerPerfil(@Header("Authorization") String token);
 
+        @PUT("api/Usuarios/actualizar")
+        Call<Usuario> actualizarPerfil(@Header("Authorization") String token, @Body Usuario usuario);
 
+        // --- GESTIÓN DE PERFIL (PersonasController -> api/personas) ---
+        @GET("api/personas/usuario/{usuarioId}")
+        Call<PerfilUsuario> obtenerPerfilPorUsuario(
+                @Header("Authorization") String token,
+                @Path("usuarioId") int usuarioId
+        );
+
+        @PUT("api/personas/usuario/{usuarioId}")
+        Call<Void> actualizarPerfilPorUsuario(
+                @Header("Authorization") String token,
+                @Path("usuarioId") int usuarioId,
+                @Body PerfilUsuario perfil
+        );
+
+    @PUT("api/personas/usuario/{usuarioId}/password")
+    Call<ResponseBody> cambiarPasswordPerfil(
+            @Header("Authorization") String token,
+            @Path("usuarioId") int usuarioId,
+            @Body CambiarPasswordPerfilDto dto
+    );
 }

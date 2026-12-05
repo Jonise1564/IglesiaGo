@@ -8,10 +8,7 @@
             android:id="@+id/nav_inicio"
             android:icon="@drawable/ic_inicion"
             android:title="Noticias" />
-        <item
-            android:id="@+id/nav_iniciar_sesion"
-            android:icon="@drawable/ic_iniciar_sesion"
-            android:title="Iniciar Sesión" />
+
         <item
             android:id="@+id/nav_devocional"
             android:icon="@drawable/ic_devocional"
@@ -33,6 +30,10 @@
             android:id="@+id/nav_perfil"
             android:icon="@drawable/ic_perfil"
             android:title="Perfil" />
+        <item
+            android:id="@+id/nav_iniciar_sesion"
+            android:icon="@drawable/ic_iniciar_sesion"
+            android:title="Iniciar Sesión" />
         <item
             android:id="@+id/nav_salir"
             android:icon="@drawable/ic_menu_exit"

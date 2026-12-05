@@ -15,8 +15,8 @@ public class Noticia implements Serializable {
     @SerializedName("fecha")         // Coincide con el JSON
     private String fechaPublicacion;
 
-    // El título no viene en el JSON que pasaste,
-    // si la API no lo manda, podrías usar un pedazo del cuerpo como título.
+
+        // si la API no lo manda, podrías usar un pedazo del cuerpo como título.
     private String titulo;
 
     public Noticia() {}
