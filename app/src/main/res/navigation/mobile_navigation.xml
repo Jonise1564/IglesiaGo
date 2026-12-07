@@ -9,41 +9,76 @@
         android:id="@+id/nav_inicio"
         android:name="com.example.iglesiago.ui.Noticias.InicioFragment"
         android:label="Noticias"
-        tools:layout="@layout/fragment_inicio" />
+        tools:layout="@layout/fragment_inicio">
+        <action
+            android:id="@+id/action_nav_inicio_to_detalleNoticiaFragment"
+            app:destination="@id/detalleNoticiaFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_devocional"
         android:name="com.example.iglesiago.ui.Devocional.DevocionalFragment"
         android:label="Enseñanzas"
-        tools:layout="@layout/fragment_devocional" />
+        tools:layout="@layout/fragment_devocional">
+        <action
+            android:id="@+id/action_nav_devocional_to_detalleEnsenanzaFragment"
+            app:destination="@id/detalleEnsenanzaFragment" />
+    </fragment>
+
     <fragment
         android:id="@+id/nav_contacto"
         android:name="com.example.iglesiago.ui.Contacto.ContactoFragment"
         android:label="Contacto"
         tools:layout="@layout/fragment_contacto" />
+
     <fragment
         android:id="@+id/nav_mensajes"
         android:name="com.example.iglesiago.ui.Mensaje.MensajesFragment"
         android:label="Mensajes Recibidos"
         tools:layout="@layout/fragment_mensajes_list" />
+
     <fragment
         android:id="@+id/nav_detalle_mensaje"
         android:name="com.example.iglesiago.ui.Mensaje.DetalleMensajeFragment"
         android:label="Responder Mensaje"
         tools:layout="@layout/fragment_detalle_mensaje" />
+
     <fragment
         android:id="@+id/nav_ubicacion"
         android:name="com.example.iglesiago.ui.Ubicacion.UbicacionFragment"
         android:label="Ubicacion"
         tools:layout="@layout/fragment_ubicacion" />
+
     <fragment
         android:id="@+id/nav_perfil"
         android:name="com.example.iglesiago.ui.Perfil.PerfilFragment"
         android:label="Perfil"
         tools:layout="@layout/fragment_perfil" />
+
     <fragment
         android:id="@+id/nav_iniciar_sesion"
         android:name="com.example.iglesiago.ui.IniciarSesion.IniciarSesionFragment"
         android:label="Iniciar Sesion"
         tools:layout="@layout/fragment_iniciar_sesion" />
+
+    <fragment
+        android:id="@+id/detalleEnsenanzaFragment"
+        android:name="com.example.iglesiago.ui.Devocional.DetalleEnsenanzaFragment"
+        android:label="Enseñanza"
+        tools:layout="@layout/fragment_detalle_ensenanza">
+        <action
+            android:id="@+id/action_detalleEnsenanzaFragment_to_nav_devocional"
+            app:destination="@id/nav_devocional" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleNoticiaFragment"
+        android:name="com.example.iglesiago.ui.Noticias.DetalleNoticiaFragment"
+        android:label="Noticia"
+        tools:layout="@layout/fragment_detalle_noticia" >
+        <action
+            android:id="@+id/action_detalleNoticiaFragment_to_nav_inicio"
+            app:destination="@id/nav_inicio" />
+    </fragment>
+
 </navigation>
