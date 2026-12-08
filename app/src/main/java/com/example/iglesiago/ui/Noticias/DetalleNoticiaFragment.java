@@ -27,18 +27,21 @@ public class DetalleNoticiaFragment extends Fragment {
         binding = FragmentDetalleNoticiaBinding.inflate(inflater, container, false);
 
         viewModel.getEstado().observe(getViewLifecycleOwner(), estado -> {
-            if (estado == null) return;
+            if (estado == null || binding == null || getContext() == null) return;
 
             binding.tvDetalleNoticiaTitulo.setText(estado.titulo);
             binding.tvDetalleNoticiaContenido.setText(estado.contenido);
 
-            if (estado.imagenUrl != null && getContext() != null) {
-                Glide.with(getContext())
+            if (estado.imagenUrl != null && !estado.imagenUrl.isEmpty()) {
+                Glide.with(this)
                         .load(estado.imagenUrl)
                         .placeholder(R.drawable.ic_launcher_background)
                         .error(android.R.drawable.stat_notify_error)
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .into(binding.imgDetalleNoticia);
+            } else {
+                Glide.with(this).clear(binding.imgDetalleNoticia);
+                binding.imgDetalleNoticia.setImageResource(R.drawable.ic_launcher_background);
             }
         });
 

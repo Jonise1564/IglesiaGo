@@ -13,6 +13,9 @@
         <action
             android:id="@+id/action_nav_inicio_to_detalleNoticiaFragment"
             app:destination="@id/detalleNoticiaFragment" />
+        <action
+            android:id="@+id/action_nav_inicio_to_nuevaNoticiaFragment"
+            app:destination="@id/nuevaNoticiaFragment" />
     </fragment>
 
     <fragment
@@ -35,13 +38,21 @@
         android:id="@+id/nav_mensajes"
         android:name="com.example.iglesiago.ui.Mensaje.MensajesFragment"
         android:label="Mensajes Recibidos"
-        tools:layout="@layout/fragment_mensajes_list" />
+        tools:layout="@layout/fragment_mensajes_list" >
+        <action
+            android:id="@+id/action_nav_mensajes_to_nav_detalle_mensaje"
+            app:destination="@id/nav_detalle_mensaje" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_detalle_mensaje"
         android:name="com.example.iglesiago.ui.Mensaje.DetalleMensajeFragment"
         android:label="Responder Mensaje"
-        tools:layout="@layout/fragment_detalle_mensaje" />
+        tools:layout="@layout/fragment_detalle_mensaje" >
+        <action
+            android:id="@+id/action_nav_detalle_mensaje_to_nav_mensajes"
+            app:destination="@id/nav_mensajes" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_ubicacion"
@@ -79,6 +90,18 @@
         <action
             android:id="@+id/action_detalleNoticiaFragment_to_nav_inicio"
             app:destination="@id/nav_inicio" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nuevaNoticiaFragment"
+        android:name="com.example.iglesiago.ui.Noticias.NuevaNoticiaFragment"
+        android:label="Nueva Noticia"
+        tools:layout="@layout/fragment_nueva_noticia">
+        <action
+            android:id="@+id/action_nuevaNoticiaFragment_to_nav_inicio"
+            app:destination="@id/nav_inicio"
+            app:popUpTo="@id/nav_inicio"
+            app:popUpToInclusive="true" />
     </fragment>
 
 </navigation>
